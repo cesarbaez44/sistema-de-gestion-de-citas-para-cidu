@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agendar Cita - SGCCIDU</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/agendarcita.css') }}" />
+</head>
+<body>
+<main>
+  <header class="header">
+    <img src="{{ url_for('static', filename='imagenes/logo_cidu.png') }}" alt="Logo CIDU" class="logo" />
+    <h1>Sistema de Gestión de Citas para CIDU</h1>
+
+    <div class="login-container">
+      <img
+        src="{{ url_for('static', filename='imagenes/cerrar_sesion_chico.png') }}"
+        alt="Icono de usuario"
+        class="logo-cerrar-sesion"
+      />
+      <a>Bienvenid@, {{ nombre }}</a>
+      <a href="{{ url_for('login') }}" class="login-link">Cerrar sesión</a>
+    </div>
+  </header>
+
+  <nav>
+    <a href="{{ url_for('menu') }}"><button>Menú</button></a>
+    <a href="{{ url_for('ver_notificaciones') }}"><button>Notificaciones</button></a>
+    <a href="{{ url_for('calendario') }}"><button>Calendario</button></a>
+  </nav>
+
+  <div class="formulario-agendar">
+    <div class="icono-agendar">
+      <img
+        src="{{ url_for('static', filename='imagenes/agendar_cita_grande.png') }}"
+        alt="Icono de notificación"
+      />
+    </div>
+
+    <div class="titulo-agendar-cita">
+      <label>Agendar cita</label>
+    </div>
+
+    <form id="form-registro" action="{{ url_for('guardar_cita') }}" method="POST">
+      <div class="form-grid">
+        <!-- tus inputs aquí (no modifiqué nada) -->
+        <div class="form-group">
+          <label>Nombre:</label>
+          <input type="text" name="nombre" placeholder="Ejemplo: María" required />
+        </div>
+        <div class="form-group">
+          <label>Grado:</label>
+          <select name="grado" required>
+            <option>Selecciona</option>
+            <option>1°</option>
+            <option>2°</option>
+            <option>3°</option>
+            <option>4°</option>
+            <option>5°</option>
+            <option>6°</option>
+            <option>7°</option>
+            <option>8°</option>
+            <option>9°</option>
+            <option>10°</option>
+            <option>11°</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Apellido paterno:</label>
+          <input type="text" name="apellido_paterno" placeholder="Ejemplo: Martinez" required />
+        </div>
+        <div class="form-group">
+          <label>Grupo:</label>
+          <select name="grupo" required>
+            <option>Selecciona</option>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Apellido materno:</label>
+          <input type="text" name="apellido_materno" placeholder="Ejemplo: Jimenez" required />
+        </div>
+        <div class="form-group">
+          <label>Género:</label>
+          <select name="genero" required>
+            <option>Selecciona</option>
+            <option>Femenino</option>
+            <option>Masculino</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Matrícula:</label>
+          <input type="text" name="matricula" placeholder="Ejemplo: 12345ABC012" required />
+        </div>
+        <div class="form-group">
+          <label>Carrera:</label>
+          <select name="carrera" required>
+            <option>Selecciona</option>
+            <option>TIADSM</option>
+            <option>TIAEVND</option>
+            <option>TIAIRD</option>
+            <option>MAI</option>
+            <option>DTMI</option>
+          </select>
+        </div>
+        <div class="form-group">
+            <label for="hora">Hora:</label>
+            <select id="hora" name="hora" required>
+              <option value="">Selecciona</option>
+              <option value="09:00 - 10:00">09:00 - 10:00</option>
+              <option value="10:00 - 11:00">10:00 - 11:00</option>
+              <option value="11:00 - 12:00">11:00 - 12:00</option>
+              <option value="12:00 - 13:00">12:00 - 13:00</option>
+              <option value="14:00 - 15:00">14:00 - 15:00</option>
+              <option value="15:00 - 16:00">15:00 - 16:00</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fecha">Fecha:</label>
+            <input type="date" id="fecha" name="fecha" required />
+          </div>
+      </div>
+
+      <div class="form-submit">
+        <button type="button" onclick="mostrarModal()">Guardar</button>
+      </div>
+    </form>
+
+    <!-- Modal Confirmación -->
+    <div id="modal-confirmacion" class="modal">
+      <div class="modal-box">
+        <div class="icono-advertencia">
+          <img
+            src="{{ url_for('static', filename='imagenes/alerta_grande.png') }}"
+            alt="Icono de advertencia"
+          />
+        </div>
+        <p class="mensaje">¿Estás seguro de registrar a este usuario?</p>
+
+        <div class="boton-cancelar">
+          <button class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+        </div>
+
+        <div class="boton-confirmar">
+          <button class="btn-confirmar" onclick="confirmarAccion()">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Error -->
+    <div id="modal-error" class="modal">
+      <div class="modal-box">
+        <p class="mensaje" id="mensaje-error">⚠ Ya existe una cita registrada en esa fecha y hora.</p>
+        <div class="boton-confirmar">
+          <button class="btn-confirmar" onclick="cerrarModalError()">Aceptar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Éxito -->
+    <div id="modal-exito" class="modal">
+      <div class="modal-box">
+        <p class="mensaje">Registro exitoso</p>
+        <div class="boton-confirmar">
+          <button class="btn-confirmar" onclick="cerrarModalExito()">Aceptar</button>
+        </div>
+      </div>
+    </div>
+</main>
+
+  <footer class="footer">
+    <a href="{{ url_for('static', filename='docs/terminosycondiciones.pdf') }}" target="_blank" class="terminos"> Términos y condiciones</a>
+    <p>Copyright UTTlaxcala</p>
+    <a href="{{ url_for('static', filename='docs/terminosycondiciones.pdf') }}" target="_blank" class="terminos"> Aviso de privacidad</a>
+  </footer>
+
+<script>
+  function mostrarModal() {
+    const fechaInput = document.getElementById('fecha').value;
+
+    // Si no seleccionó fecha
+    if (!fechaInput) {
+      document.getElementById("mensaje-error").textContent = "⚠ Primero selecciona una fecha.";
+      document.getElementById("modal-error").style.display = "flex";
+      return;
+    }
+
+    const fechaSeleccionada = new Date(fechaInput);
+    const diaSemana = fechaSeleccionada.getDay(); // 0 = domingo, 6 = sábado
+
+    // Si es sábado o domingo
+    if (diaSemana === 6 || diaSemana === 5) {
+      document.getElementById("mensaje-error").textContent = "⚠ No se pueden agendar citas en sábado o domingo.";
+      document.getElementById("modal-error").style.display = "flex";
+      return;
+    }
+
+    // Si es un día válido
+    document.getElementById('modal-confirmacion').style.display = 'flex';
+  }
+
+  function cerrarModal() {
+    document.getElementById('modal-confirmacion').style.display = 'none';
+  }
+
+  function cerrarModalExito() {
+    document.getElementById('modal-exito').style.display = 'none';
+    window.location.href = "{{ url_for('consultar_citas') }}";
+  }
+
+  function mostrarModalError() {
+    document.getElementById('modal-error').style.display = 'flex';
+  }
+
+  function cerrarModalError() {
+    document.getElementById('modal-error').style.display = 'none';
+  }
+
+  async function confirmarAccion() {
+    cerrarModal();
+
+    const form = document.getElementById('form-registro');
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: formData,
+      });
+
+      if (response.ok) {
+        document.getElementById('modal-exito').style.display = 'flex';
+        form.reset();
+      } else if (response.status === 400) {
+        // Error de duplicado → mensaje original
+        document.getElementById("mensaje-error").textContent = "⚠ Ya existe una cita registrada en esa fecha y hora.";
+        document.getElementById("modal-error").style.display = "flex";
+      } else {
+        alert('Error al registrar, intenta de nuevo.');
+      }
+    } catch (error) {
+      alert('Error en la conexión, intenta de nuevo.');
+      console.error(error);
+    }
+  }
+</script>
+
+</body>
+</html>

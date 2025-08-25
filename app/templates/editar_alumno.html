@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Alumno - SGCCIDU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/editaralumno.css') }}" />
+    <style>
+        form { max-width: 500px; margin: auto; padding: 20px; }
+        label, input, select { display: block; width: 100%; margin-bottom: 10px; }
+        input[type="submit"] { width: auto; }
+    </style>
+</head>
+<body>
+<main>
+    <header class="header">
+    <img src="{{ url_for('static', filename='imagenes/logo_cidu.png') }}" alt="Logo CIDU" class="logo" />
+    <h1>Sistema de Gestión de Citas para CIDU</h1>
+
+    <div class="login-container">
+      <img
+        src="{{ url_for('static', filename='imagenes/cerrar_sesion_chico.png') }}"
+        alt="Icono de usuario"
+        class="logo-cerrar-sesion"
+      />
+      <a>Bienvenid@, {{ nombre }}</a>
+      <a href="{{ url_for('login') }}" class="login-link">Cerrar sesión</a>
+    </div>
+  </header>
+    <h1 style="text-align:center;">Editar Alumno</h1>
+    <form method="POST">
+        <div class="form-group">
+        <label>Nombre:</label>
+        <input type="text" name="nombre" value="{{ alumno.nombre }}">
+        </div>
+
+        <div class="form-group">
+        <label>Apellido Paterno:</label>
+        <input type="text" name="apellido_paterno" value="{{ alumno.apellido_paterno }}">
+        </div>
+
+        <div class="form-group">
+        <label>Apellido Materno:</label>
+        <input type="text" name="apellido_materno" value="{{ alumno.apellido_materno }}">
+
+        <div class="form-group">
+        <label>Matricula:</label>
+        <input type="text" name="matricula" value="{{ alumno.matricula }}">
+        </div>
+
+        <div class="form-group">
+        <label>Grado:</label>
+        <select name="grado" >
+            <option value="">Selecciona</option>
+            <option value="1°" {% if alumno.grado == "1°" %}selected{% endif %}>1°</option>
+            <option value="2°" {% if alumno.grado == "2°" %}selected{% endif %}>2°</option>
+            <option value="3°" {% if alumno.grado == "3°" %}selected{% endif %}>3°</option>
+            <option value="4°" {% if alumno.grado == "4°" %}selected{% endif %}>4°</option>
+            <option value="5°" {% if alumno.grado == "5°" %}selected{% endif %}>5°</option>
+            <option value="6°" {% if alumno.grado == "6°" %}selected{% endif %}>6°</option>
+            <option value="7°" {% if alumno.grado == "7°" %}selected{% endif %}>7°</option>
+            <option value="8°" {% if alumno.grado == "8°" %}selected{% endif %}>8°</option>
+            <option value="9°" {% if alumno.grado == "9°" %}selected{% endif %}>9°</option>
+            <option value="10°" {% if alumno.grado == "10°" %}selected{% endif %}>10°</option>
+            <option value="11°" {% if alumno.grado == "11°" %}selected{% endif %}>11°</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+        <label>Grupo:</label>
+        <select name="grupo">
+            <option value="">Selecciona</option>
+            <option value="A" {% if alumno.grupo == "A" %}selected{% endif %}>A</option>
+            <option value="B" {% if alumno.grupo == "B" %}selected{% endif %}>B</option>
+            <option value="C" {% if alumno.grupo == "C" %}selected{% endif %}>C</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+        <label>Género:</label>
+        <select name="genero" >
+            <option value="">Selecciona</option>
+            <option value="Femenino" {% if alumno.genero == "Femenino" %}selected{% endif %}>Femenino</option>
+            <option value="Masculino" {% if alumno.genero == "Masculino" %}selected{% endif %}>Masculino</option>
+            <option value="Otro" {% if alumno.genero == "Otro" %}selected{% endif %}>Otro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+        <label>Carrera:</label>
+        <select name="carrera" >
+            <option value="">Selecciona</option>
+            <option value="TIADSM" {% if alumno.carrera == "TIADSM" %}selected{% endif %}>TIADSM</option>
+            <option value="TIAEVND" {% if alumno.carrera == "TIAEVND" %}selected{% endif %}>TIAEVND</option>
+            <option value="TIAIRD" {% if alumno.carrera == "TIAIRD" %}selected{% endif %}>TIAIRD</option>
+            <option value="MAI" {% if alumno.carrera == "MAI" %}selected{% endif %}>MAI</option>
+            <option value="DTMI" {% if alumno.carrera == "DTMI" %}selected{% endif %}>DTMI</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+        <label>Fecha:</label>
+        <input type="date" name="fecha" value="{{ alumno.fecha }}">
+        </div>
+
+        <div class="form-group">
+        <label>Hora:</label>
+        <select id="hora" name="hora">
+            <option value="">Selecciona</option>
+            <option value="09:00 - 10:00" {% if alumno.hora == "09:00 - 10:00" %}selected{% endif %}>09:00 - 10:00</option>
+            <option value="10:00 - 11:00" {% if alumno.hora == "10:00 - 11:00" %}selected{% endif %}>10:00 - 11:00</option>
+            <option value="11:00 - 12:00" {% if alumno.hora == "11:00 - 12:00" %}selected{% endif %}>11:00 - 12:00</option>
+            <option value="12:00 - 13:00" {% if alumno.hora == "12:00 - 13:00" %}selected{% endif %}>12:00 - 13:00</option>
+            <option value="14:00 - 15:00" {% if alumno.hora == "14:00 - 15:00" %}selected{% endif %}>14:00 - 15:00</option>
+            <option value="15:00 - 16:00" {% if alumno.hora == "15:00 - 16:00" %}selected{% endif %}>15:00 - 16:00</option>
+          </select>
+        </div>
+
+        <button type="submit" class="button">Guardar Cambios</button>
+
+    </form>
+</main>
+
+  <footer class="footer">
+    <a href="{{ url_for('static', filename='docs/terminosycondiciones.pdf') }}" target="_blank" class="terminos"> Términos y condiciones</a>
+    <p>Copyright UTTlaxcala</p>
+    <a href="{{ url_for('static', filename='docs/terminosycondiciones.pdf') }}" target="_blank" class="terminos"> Aviso de privacidad</a>
+  </footer>
+
+
+</body>
+</html>

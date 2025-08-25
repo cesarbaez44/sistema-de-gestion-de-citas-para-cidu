@@ -1,0 +1,143 @@
+* {
+  box-sizing: border-box;
+  font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: #fff;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  border-bottom: 2px solid #eee;
+}
+
+.logo {
+  height: 100px;
+}
+
+.header h1 {
+  flex: 1;
+  text-align: center;
+  font-size: 28px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-around;
+  padding: 20px;
+  font-size: 14px;
+  border-top: 1px solid #ddd;
+}
+.terminos {
+  font-size: 14px;
+  color: black;
+  text-decoration: none;
+}
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centra horizontalmente */
+  justify-content: center;
+  margin-right: 20px; /* espacio derecho si lo necesitas */
+}
+
+.logo-cerrar-sesion{
+  width: 50px;
+  height: 50px;
+  margin-bottom: 10px; /* espacio entre icono y texto */
+}
+
+.login-link {
+  font-size: 14px;
+  color: blue;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+nav {
+    margin: 30px;
+    align-items: center;
+    align-content: center;
+    text-align: center;
+}
+
+nav button {
+    text-align: center;
+    align-items: center;
+    align-content: center;
+    margin: 0 10px;
+    padding: 10px 25px;
+    border: 2px solid #107c41;
+    background-color: white;
+    color: #107c41;
+    border-radius: 15px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.notificaciones {
+    margin: 20px auto;
+    width: 50%;
+}
+
+.notificaciones h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.bell-icon {
+    display: flex;
+    justify-content: center;  
+    align-items: center;      
+}
+
+.bell-icon img {
+    width: 90px;
+    margin-bottom: 30px;
+}
+
+.notificacion-lista {
+    background-color: white;
+    border: 1px solid #ccc;
+}
+
+.notificacion-header {
+    background-color: #107c41;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+    text-align: left;
+}
+
+.notificacion-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-top: 1px solid #eee;
+    
+}
+
+.notificacion-item span {
+    margin-left: 10px;
+    font-style: italic;
+    text-align: center;
+}
+
+
+.titulo-notificaciones {
+  font-weight: bold;
+  font-size: 24px;
+  margin-bottom: 35px;
+  text-align: center;
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - SGCCIDU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}">
+    <header class="header">
+        <img src="{{ url_for('static', filename='imagenes/logo_cidu.png') }}" alt="CIDU Logo" class="logo">
+        <h1>Sistema de Gestión de Citas para CIDU</h1>
+
+        <div class="login-container">
+        <img src="{{ url_for('static', filename='imagenes/cerrar_sesion_chico.png') }}" alt="Icono de usuario" class="logo-cerrar-sesion" />
+        <a>Bienvenid@, {{ nombre }}</a>
+        <a href="{{ url_for('login') }}" class="login-link">Cerrar sesión</a>
+        </div>
+    </header>
+<body>
+    <main>
+        <div class="carousel">
+            
+            <div class="carousel-track">
+                <img src="{{ url_for('static', filename='imagenes/slide1.jpg') }}" alt="Imagen 1">
+                <img src="{{ url_for('static', filename='imagenes/slide2.jpg') }}" alt="Imagen 2">
+                <img src="{{ url_for('static', filename='imagenes/slide3.jpg') }}" alt="Imagen 3">
+                <img src="{{ url_for('static', filename='imagenes/slide4.jpg') }}" alt="Imagen 4">
+                <img src="{{ url_for('static', filename='imagenes/slide5.jpg') }}" alt="Imagen 5">
+                <img src="{{ url_for('static', filename='imagenes/slide6.jpeg') }}" alt="Imagen 6">
+
+                <img src="{{ url_for('static', filename='imagenes/slide1.jpg') }}" alt="Imagen 1">
+                <img src="{{ url_for('static', filename='imagenes/slide2.jpg') }}" alt="Imagen 2">
+                <img src="{{ url_for('static', filename='imagenes/slide3.jpg') }}" alt="Imagen 3">
+                <img src="{{ url_for('static', filename='imagenes/slide4.jpg') }}" alt="Imagen 4">
+                <img src="{{ url_for('static', filename='imagenes/slide5.jpg') }}" alt="Imagen 5">
+                <img src="{{ url_for('static', filename='imagenes/slide6.jpeg') }}" alt="Imagen 6">
+            </div>
+
+        </div>
+
+        <div class="icon-container">
+            <a href="{{ url_for('ver_notificaciones') }}" class="icon-item">
+                <img src="{{ url_for('static', filename='imagenes/notificacion_grande.png') }}" alt="Notificaciones">
+                <p>Notificaciones</p>
+            </a>
+        
+            <a href="{{ url_for('agendarcita') }}" class="icon-item">
+                <img src="{{ url_for('static', filename='imagenes/agendar_cita_grande.png') }}" alt="Agendar cita">
+                <p>Agendar cita</p>
+            </a>
+        
+            <a href="{{ url_for('calendario') }}" class="icon-item">
+                <img src="{{ url_for('static', filename='imagenes/calendario_grande.png') }}" alt="Calendario">
+                <p>Calendario</p>
+            </a>
+        
+            <a href="{{ url_for('alumnos') }}" class="icon-item">
+                <img src="{{ url_for('static', filename='imagenes/reporte_grande.png') }}" alt="Reporte">
+                <p>Reporte</p>
+            </a>
+        </div>
+
+        
+
+    </main>
+
+    <footer class="footer">
+        <a href="#" id="link-terminos" class="terminos"> Terminos y condiciones</a>
+        <p>Copyright UTTlaxcala</p>
+        <a href="#" id="link-privacidad" class="terminos">Aviso de privacidad</a>
+    </footer>
+    
+    <!-- Modal --> 
+    <div id="modal-terminos" class="modal">
+    <div class="modal-content">
+        <span class="cerrar">&times;</span>
+        <h2>Términos y Condiciones</h2>
+        <!-- Mostramos el PDF dentro del modal -->
+        <iframe src="/static/docs/terminosycondiciones.pdf" width="100%" height="500px"></iframe>
+    </div>
+    </div>
+
+    <div id="modal-privacidad" class="modal">
+    <div class="modal-content">
+        <span class="cerrar">&times;</span>
+        <h2>Aviso de privacidad</h2>
+        <iframe src="/static/docs/terminosycondiciones.pdf" width="100%" height="500px"></iframe>
+    </div>
+    </div>
+    
+</body>
+<script>
+document.getElementById("link-terminos").addEventListener("click", function(e){
+  e.preventDefault(); // Evita abrir el PDF en otra pestaña
+  document.getElementById("modal-terminos").style.display = "block";
+});
+
+document.querySelector(".cerrar").addEventListener("click", function(){
+  document.getElementById("modal-terminos").style.display = "none";
+});
+
+window.onclick = function(event) {
+  if (event.target == document.getElementById("modal-terminos")) {
+    document.getElementById("modal-terminos").style.display = "none";
+  }
+}
+document.getElementById("link-terminos").addEventListener("click", function(e){
+  e.preventDefault();
+  document.getElementById("modal-terminos").style.display = "block";
+});
+
+document.getElementById("link-privacidad").addEventListener("click", function(e){
+  e.preventDefault();
+  document.getElementById("modal-privacidad").style.display = "block";
+});
+
+// Cerrado de modales
+document.querySelectorAll(".cerrar").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    btn.closest(".modal").style.display = "none";
+  });
+});
+
+// Click fuera del modal
+window.onclick = function(event) {
+  document.querySelectorAll(".modal").forEach(function(modal){
+    if(event.target == modal){
+      modal.style.display = "none";
+    }
+  });
+}
+</script>
+</html>

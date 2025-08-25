@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Notificaciones - SGCCIDU</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/notificaciones.css') }}">
+</head>
+<body>
+<main>
+  <header class="header">
+    <img src="{{ url_for('static', filename='imagenes/logo_cidu.png') }}" alt="Logo CIDU" class="logo">
+    <h1>Sistema de Gestión de Citas para CIDU</h1>
+
+    <div class="login-container">
+        <img src="{{ url_for('static', filename='imagenes/cerrar_sesion_chico.png') }}" alt="Icono de usuario" class="logo-cerrar-sesion" />
+        <a>Bienvenid@, {{ nombre }}</a>
+        <a href="{{ url_for('login') }}" class="login-link">Cerrar sesión</a>
+        </div>
+
+  </header>
+
+  <nav>
+    <a href="{{ url_for('menu') }}"><button>Menú</button></a>
+    <a href="{{ url_for('agendarcita') }}"><button>Agendar cita</button></a>
+    <a href="{{ url_for('calendario') }}"><button>Calendario</button></a>
+  </nav>
+
+
+  <div class="notificaciones">
+    <div class="bell-icon">
+        <img src="{{ url_for('static', filename='imagenes/notificacion_grande.png') }}" alt="Icono de notificación">
+    </div>
+
+    <div class="titulo-notificaciones">
+        <label>Notificaciones</label>
+    </div>
+
+    <div class="notificacion-lista">
+      <div class="notificacion-header">Citas de hoy</div>
+
+      {% if notificaciones %}
+          {% for noti in notificaciones %}
+          <div class="notificacion-item" 
+              style="background-color: {% if noti.tipo == 'pronto' %}#fff3cd{% else %}white{% endif %}; padding:5px; border-radius:5px; margin-bottom:5px;">
+              <span style="color:red;">🔴</span>
+              <span>{{ noti.mensaje }}</span>
+          </div>
+          {% endfor %}
+      {% else %}
+          <div class="notificacion-item">
+              <span style="color:green;">🟢</span>
+              <span>No tienes citas para hoy</span>
+          </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <footer class="footer">
+    <a href="{{ url_for('static', filename='docs/terminosycondiciones.pdf') }}" target="_blank" class="terminos"> Términos y condiciones</a>
+    <p>Copyright UTTlaxcala</p>
+    <a href="{{ url_for('static', filename='docs/terminosycondiciones.pdf') }}" target="_blank" class="terminos"> Aviso de privacidad</a>
+  </footer>
+</main>
+</body>
+</html>

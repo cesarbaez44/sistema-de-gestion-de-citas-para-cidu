@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agendar Cita - SGCCIDU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/alumnos.css') }}">
+</head>
+<body>
+<main>
+    <header class="header">
+    <img src="{{ url_for('static', filename='imagenes/logo_cidu.png') }}" alt="Logo CIDU" class="logo">
+    <h1>Sistema de Gestión de Citas para CIDU</h1>
+
+    <div class="login-container">
+        <img src="{{ url_for('static', filename='imagenes/cerrar_sesion_chico.png') }}" alt="Icono de usuario" class="logo-cerrar-sesion" />
+        <a>Bienvenid@, {{ nombre }}</a>
+        <a href="{{ url_for('login') }}" class="login-link">Cerrar sesión</a>
+        </div>
+  </header>
+
+  <nav>
+    <a href="{{ url_for('menu') }}"><button>Menú</button></a>
+    <a href="{{ url_for('ver_notificaciones') }}"><button>Notificaciones</button></a>
+    <a href="{{ url_for('calendario') }}"><button>Calendario</button></a>
+  </nav>
+
+
+    <div class="icono-reporte">
+        <img src="{{ url_for('static', filename='imagenes/reporte_grande.png') }}" alt="Icono de notificación">
+    </div>
+
+    <div class="titulo-agendar-cita">
+    <label>Reporte de citas</label>
+    </div>
+    
+    <div class="header">
+        
+        {% if fecha %}
+        <h2 class="subtitulo">Citas para el {{ fecha }}</h2>
+        {% else %}
+        <h2>Historial de citas</h2>
+        {% endif %}
+
+        <div class="buscar-container">
+            <input type="text" id="buscar" placeholder="Buscar">
+            <button>🔍</button>
+        </div>
+    </div>
+    
+    <table class="tabla-citas">
+        <thead>
+            <tr>
+                
+                <th>Fecha</th>
+                <th>Nombre</th>
+                <th>Apellido Paterno</th>
+                <th>Apellido Materno</th>
+                <th>Matricula</th>
+                <th>Grado</th>
+                <th>Grupo</th>
+                <th>Género</th>
+                <th>Carrera</th>
+                <th>Editar</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for alumno in alumnos %}
+            <tr>
+               
+                <td>{{ alumno.fecha }}</td>
+                <td>{{ alumno.nombre }}</td>
+                <td>{{ alumno.apellido_paterno }}</td>
+                <td>{{ alumno.apellido_materno }}</td>
+                <td>{{ alumno.matricula }}</td>
+                <td>{{ alumno.grado }}</td>
+                <td>{{ alumno.grupo }}</td>
+                <td>{{ alumno.genero }}</td>
+                <td>{{ alumno.carrera }}</td>
+                <td><a href="{{ url_for('editar_alumno', id=alumno.idalumnos) }}">Editar</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total">
+        Total citas: <strong>{{ citas|length }}</strong>
+    </div>
+</main>
+  
+    <footer class="footer">
+        <a href="{{ url_for('static', filename='docs/terminosycondiciones.pdf') }}" target="_blank" class="terminos"> Términos y condiciones</a>
+        <p>Copyright UTTlaxcala</p>
+        <a href="{{ url_for('static', filename='docs/terminosycondiciones.pdf') }}" target="_blank" class="terminos"> Aviso de privacidad</a>
+    </footer>
+
+  <script>
+        document.getElementById("buscar").addEventListener("keyup", function() {
+            let filtro = this.value.toLowerCase();
+            let filas = document.querySelectorAll(".tabla-citas tbody tr");
+
+            filas.forEach(function(fila) {
+                let textoFila = fila.textContent.toLowerCase();
+                if (textoFila.includes(filtro)) {
+                    fila.style.display = "";
+                } else {
+                    fila.style.display = "none";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
